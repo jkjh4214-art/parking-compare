@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>파킹통장 금리 비교 계산기 2026 — 세후 이자·한도 쪼개기 | 금리플랜</title>
+<meta name="description" content="2026년 12월 13일 금리 기준 파킹통장·정기예금·적금 세후 실수령 비교기. 연 8% 최고금리는 30만원까지만 붙습니다. 예치금을 구간별 한도에 쪼개 담았을 때와 한 통장에 몰아넣었을 때의 세전·세후 이자, 월 이자, 실효금리를 한 번에 계산합니다. 회원가입 없이 브라우저에서만.">
+<meta name="keywords" content="파킹통장 금리 비교, 파킹통장 계산기, 세후 이자 계산기, 이자소득세 15.4%, KB팡팡mini통장, OK짠테크통장, 교보SBI 생활파킹통장, 광주은행 매일이자Wa, 파킹통장 한도, 정기예금 적금 비교, 2026 파킹통장 금리, 예금자보호 1억">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="google-site-verification" content="tldR3Ye_xc5_NdtmMdgGuYQ8KIDD53MluiDKv1t4-3Y">
+<meta name="naver-site-verification" content="cfa4a30b9a286ac59415d08c323de349792c9cec">
+<meta name="author" content="RatePlan">
+<meta name="theme-color" content="#8a4b0f" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f131a" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://jkjh4214-art.github.io/parking-compare/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="site.webmanifest">
+<link rel="stylesheet" href="styles.css?v=20261213a">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="금리플랜 RatePlan">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="파킹통장 8%, 1,000만원 넣으면 이자가 얼마? — 세후 실수령 비교">
+<meta property="og:description" content="최고금리는 30만~200만원까지만 붙습니다. 구간별 한도에 쪼개 담은 경우와 한 통장에 몰아넣은 경우의 세후 이자를 2026년 12월 금리로 비교합니다.">
+<meta property="og:url" content="https://jkjh4214-art.github.io/parking-compare/">
+<meta property="og:image" content="https://jkjh4214-art.github.io/parking-compare/og-cover.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="금리플랜 — 파킹통장·예적금 세후 실수령 비교기">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="파킹통장 금리 비교 계산기 — 금리플랜">
+<meta name="twitter:description" content="구간별 한도 쪼개기와 세후 실수령액을 2026년 12월 금리로 계산합니다.">
+<meta name="twitter:image" content="https://jkjh4214-art.github.io/parking-compare/og-cover.png">
+
+<!-- GA4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3ELPQWRYY4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-3ELPQWRYY4');
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "금리플랜 — 파킹통장·예적금 세후 실수령 비교기",
+  "alternateName": "RatePlan Korea parking account after-tax interest calculator",
+  "url": "https://jkjh4214-art.github.io/parking-compare/",
+  "applicationCategory": "FinanceApplication",
+  "applicationSubCategory": "Savings interest calculator",
+  "operatingSystem": "Any (web browser)",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "ko-KR",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "description": "2026년 12월 13일 금리 기준으로 파킹통장의 잔액 구간별 차등금리를 그대로 적용해 세전·세후 이자를 계산하고, 예치금을 고금리 한도 구간에 쪼개 담는 배분과 정기예금·적금을 비교하는 무료 웹 도구.",
+  "featureList": [
+    "파킹통장 잔액 구간별 차등금리 계산",
+    "이자소득세 15.4%·세금우대 9.5%·비과세 0% 세후 실수령액",
+    "고금리 한도(30만·50만·200만원) 구간별 쪼개기 최적 배분",
+    "기본금리와 우대금리 포함 최고금리 토글",
+    "1인 1계좌 제약(OK저축은행) 반영",
+    "정기예금·적금 이자 비교",
+    "결과 이미지 카드 저장·공유, 조건이 담긴 공유 링크"
+  ],
+  "publisher": { "@type": "Organization", "name": "RatePlan" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "파킹통장 연 8%면 1,000만원 넣었을 때 이자가 80만원인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아닙니다. KB팡팡mini통장의 연 8.00%는 30만원 이하 금액에만 적용됩니다. 1,000만원을 넣으면 30만원은 8%, 30만~300만원 구간은 2.6%, 300만~3,000만원 구간은 2.3%가 적용되어 1년 세전 이자는 255,200원(실효 2.55%)입니다. 세후로는 215,899원입니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "세후 이자는 어떻게 계산하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "이자소득세는 이자의 15.4%(소득세 14% + 지방소득세 1.4%)를 원천징수합니다. 세후 이자 = 세전 이자 − (세전 이자 × 15.4%)입니다. 비과세종합저축은 0%, 세금우대종합저축은 9.5%가 적용되지만 세금우대는 신규 가입이 중단되어 기존 계약만 유지됩니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "구간별 한도 쪼개기는 실제로 되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "됩니다. 파킹통장 대부분이 1인 1계좌이므로 같은 상품을 두 개 만들 수는 없고, 서로 다른 금융사 상품을 하나씩 만들어 한도까지만 나눠 담는 방식입니다. 예를 들어 1,000만원이면 KB 30만원(8%)·교보SBI 200만원(7.2%)·OK짠테크 500만원(구간 2.8% 포함)·광주은행 270만원에 나눠 담는 배분이 계산됩니다. 다만 OK저축은행은 보통예금 1인 1계좌라 OK짠테크통장Ⅱ와 OK×다날다모음통장을 동시에 보유할 수 없습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "교보SBI 생활파킹통장 7.7%는 누가 받나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "기본금리 2.7%에 신규 고객 4.0%p(가입일부터 1년), 만 39세 이하 0.5%p, 간편결제 계좌 등록 0.5%p를 더해 최고 7.7%입니다. 세 조건을 다 채워야 하고, 200만원 이하 금액에만 적용됩니다. 만 40세 이상이면 청년 우대가 빠져 최고 7.2%입니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "광주은행 매일이자Wa파킹통장 7%는 왜 3개월만인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "2026년 12월 1일부터 2027년 1월 31일까지 가입한 계좌에 가입일부터 3개월 동안만 30만원 이하 7.00%, 30만원 초과 3.00%의 이벤트 금리를 줍니다. 3개월이 지나면 기본금리 2.50%로 돌아가므로 1년 내내 7%가 유지되는 통장이 아닙니다. 이 계산기는 이벤트 기간과 이후 기간을 나눠 평균 실효금리로 계산합니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "우대금리는 가입 첫 달부터 적용되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "상품마다 다릅니다. KB팡팡mini통장은 결산기준일 전월 말일 기준으로 조건 충족을 판정해 가입 첫 달은 원칙적으로 우대가 빠집니다. OK저축은행은 페이·카드 결제계좌 등록은 등록일 다음날부터 1일 후, 마케팅 동의는 계좌개설일부터 2일 후 적용됩니다. 교보SBI는 간편결제 등록일이 속한 달의 말일까지 유지해야 다음 달 1일부터 적용됩니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "파킹통장과 정기예금, 적금 중 뭐가 유리한가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "목돈을 1년 이상 묶어둘 수 있다면 정기예금 금리와 비교해야 합니다. 파킹통장 고금리는 30만~200만원 소액 한도에 조건이 붙습니다. 반대로 언제든 꺼내 써야 하는 생활비·비상금이라면 파킹통장이 맞습니다. 이 계산기는 같은 금액을 파킹통장 쪼개기, 정기예금, 적금에 넣었을 때의 세후 이자를 나란히 보여줍니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "적금 이자는 어떻게 계산하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "매달 같은 금액을 넣는 정액적립식 적금의 단리 이자는 '월납입액 × 연이율 × n(n+1)÷2 ÷ 12'입니다(n은 개월 수). 12개월이면 마지막 달에 넣은 돈은 한 달치 이자만 붙기 때문에, 같은 금리라면 거치식 예금보다 이자가 적습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "예금자보호는 얼마까지 되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "2025년 9월 1일부터 금융회사별 1인당 원금과 이자를 합해 1억원까지 보호됩니다. 저축은행 상품도 같습니다. 한 금융사에 1억원을 넘겨 넣으면 초과분은 보호되지 않으므로, 큰 금액은 금융사를 나누는 편이 안전합니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "이자소득세 15.4%는 무슨 세금인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "이자소득에 붙는 소득세 14%와 그 10%인 지방소득세 1.4%를 합한 세율입니다. 은행이 이자를 지급할 때 미리 떼고 줍니다. 이자·배당을 합쳐 연 2,000만원을 넘으면 금융소득 종합과세 대상이 되어 다른 소득과 합산됩니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "비과세종합저축과 세금우대저축은 뭔가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "비과세종합저축은 1인당 원금 5,000만원까지 이자에 세금을 매기지 않는 제도입니다. 2026년 1월 1일 가입분부터 65세 이상이면서 기초연금 수급자여야 하고, 장애인·기초생활수급자·국가유공자 등은 나이와 무관합니다. 세금우대종합저축(9.5%)은 신규 가입이 중단되어 기존 계약만 유지됩니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "금리가 자주 바뀌는데 계산 결과를 믿어도 되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "이 계산기는 2026년 12월 13일 각 금융사 공시·상품안내에 적힌 금리를 그대로 넣었습니다. 파킹통장은 변동금리이고 이벤트·우대 조건이 수시로 바뀌므로, 실제 가입 전에는 해당 금융사 앱에서 그날의 금리와 조건을 다시 확인해야 합니다. 계산은 단리·월할 기준이라 실제 일 단위(365일) 이자와는 몇 원 차이가 날 수 있습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "같은 통장을 두 개 만들 수 없나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "대부분 1인 1계좌입니다. KB팡팡mini통장·교보SBI 생활파킹통장·OK짠테크통장Ⅱ 모두 1인 1계좌이고, OK저축은행은 보통예금 자체를 1인 1계좌로 봐서 OK짠테크통장Ⅱ와 OK×다날다모음통장 중 하나만 만들 수 있습니다. 그래서 쪼개기는 서로 다른 금융사 상품을 하나씩 조합하는 방식입니다." }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="brand"><span class="dot" aria-hidden="true">₩</span> 금리플랜 <span class="brand-en">RatePlan</span></div>
+    <h1>연 8% 파킹통장,<br class="nobr"> 1,000만원 넣으면 이자가 얼마일까?</h1>
+    <p class="lead">최고금리는 <strong>30만~200만원까지만</strong> 붙습니다. 같은 1,000만원을 한 통장에 몰아넣을 때와 구간별 한도에 쪼개 담을 때의 <strong>세후 실수령액</strong>을 2026년 12월 13일 금리로 계산합니다.</p>
+    <ul class="hero-facts">
+      <li><b>8.00%</b><span>KB팡팡mini 30만원까지</span></li>
+      <li><b>7.70%</b><span>교보SBI 200만원까지</span></li>
+      <li><b>15.4%</b><span>이자소득세</span></li>
+    </ul>
+  </header>
+
+  <main>
+
+    <!-- 1. 입력 -->
+    <section class="panel" id="sec-input">
+      <div class="panel-head">
+        <span class="step">1</span>
+        <h2>내 돈과 조건</h2>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="amount">예치금</label>
+        <div class="amount-row">
+          <div class="amount-input">
+            <input id="amount" type="text" inputmode="numeric" autocomplete="off" value="1,000" aria-describedby="amount-unit">
+            <span id="amount-unit">만원</span>
+          </div>
+          <div class="quick" role="group" aria-label="예치금 빠른 선택">
+            <button type="button" data-amt="100">100만</button>
+            <button type="button" data-amt="300">300만</button>
+            <button type="button" data-amt="500">500만</button>
+            <button type="button" data-amt="1000" class="on">1,000만</button>
+            <button type="button" data-amt="3000">3,000만</button>
+            <button type="button" data-amt="5000">5,000만</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="field-label">기간</span>
+        <div class="chips" id="months-chips" role="group" aria-label="예치 기간">
+          <button type="button" data-m="3">3개월</button>
+          <button type="button" data-m="6">6개월</button>
+          <button type="button" data-m="12" class="on">1년</button>
+          <button type="button" data-m="24">2년</button>
+          <button type="button" data-m="36">3년</button>
+        </div>
+      </div>
+
+      <div class="field two">
+        <div>
+          <label class="field-label" for="tax">과세</label>
+          <select id="tax">
+            <option value="general" selected>일반과세 (15.4%)</option>
+            <option value="exempt">비과세종합저축 (0%)</option>
+            <option value="preferred">세금우대 (9.5%·기존 계약)</option>
+            <option value="custom">직접 입력</option>
+          </select>
+        </div>
+        <div id="tax-custom-wrap" class="hidden">
+          <label class="field-label" for="tax-rate">세율 (%)</label>
+          <input id="tax-rate" type="number" min="0" max="100" step="0.1" value="15.4" inputmode="decimal">
+        </div>
+      </div>
+
+      <div class="toggles">
+        <label class="toggle">
+          <input type="checkbox" id="pref" checked>
+          <span class="toggle-ui" aria-hidden="true"></span>
+          <span class="toggle-text"><b>우대금리 포함</b><small>끄면 기본금리만으로 계산</small></span>
+        </label>
+        <label class="toggle">
+          <input type="checkbox" id="youth">
+          <span class="toggle-ui" aria-hidden="true"></span>
+          <span class="toggle-text"><b>만 39세 이하</b><small>교보SBI 생활파킹 +0.5%p</small></span>
+        </label>
+      </div>
+      <p class="hint">이자소득세 15.4% = 소득세 14% + 지방소득세 1.4%. 비과세종합저축은 원금 5,000만원까지, 2026년 가입분부터 65세 이상 + 기초연금 수급자 등이 대상입니다.</p>
+    </section>
+
+    <!-- 2. 상품 -->
+    <section class="panel" id="sec-products">
+      <div class="panel-head">
+        <span class="step">2</span>
+        <h2>비교할 통장 고르기</h2>
+      </div>
+      <p class="panel-sub">가입할 수 있는 상품만 남기세요. 체크를 풀면 배분에서 빠지고 다음 순위 상품이 대신 들어갑니다.</p>
+      <div class="product-list" id="product-list"></div>
+      <div class="custom-slot">
+        <label class="toggle">
+          <input type="checkbox" id="custom-on">
+          <span class="toggle-ui" aria-hidden="true"></span>
+          <span class="toggle-text"><b>직접 입력 파킹통장 추가</b><small>내가 쓰는 통장 금리로 비교</small></span>
+        </label>
+        <div class="custom-rate">
+          <label class="sr-only" for="custom-rate">직접 입력 파킹통장 금리</label>
+          <input id="custom-rate" type="number" min="0" max="20" step="0.01" value="3.0" inputmode="decimal">
+          <span>%</span>
+        </div>
+      </div>
+      <p class="group-note" id="group-note"></p>
+    </section>
+
+    <!-- 3. 결과 -->
+    <section class="panel result" id="sec-result">
+      <div class="panel-head">
+        <span class="step">3</span>
+        <h2>세후 실수령액</h2>
+        <span class="asof">2026.12.13 금리 기준</span>
+      </div>
+
+      <div class="kpis">
+        <div class="kpi main">
+          <span class="kpi-label">쪼개기 배분 세후 이자</span>
+          <strong class="kpi-value" id="kpi-split-net">-</strong>
+          <span class="kpi-foot" id="kpi-split-foot">-</span>
+        </div>
+        <div class="kpi">
+          <span class="kpi-label">한 통장에 전액</span>
+          <strong class="kpi-value" id="kpi-single-net">-</strong>
+          <span class="kpi-foot" id="kpi-single-foot">-</span>
+        </div>
+        <div class="kpi gain">
+          <span class="kpi-label">쪼개면 더 받는 돈</span>
+          <strong class="kpi-value" id="kpi-gain">-</strong>
+          <span class="kpi-foot" id="kpi-gain-foot">-</span>
+        </div>
+        <div class="kpi">
+          <span class="kpi-label">월 평균 세후 이자</span>
+          <strong class="kpi-value" id="kpi-monthly">-</strong>
+          <span class="kpi-foot" id="kpi-monthly-foot">-</span>
+        </div>
+      </div>
+
+      <div class="split-head">
+        <h3>어디에 얼마씩 넣을까</h3>
+        <span class="tag" id="split-tag">-</span>
+      </div>
+      <div class="table-scroll">
+        <table class="plan" id="plan-table">
+          <thead>
+            <tr>
+              <th scope="col">순서</th>
+              <th scope="col">상품</th>
+              <th scope="col" class="num">넣을 금액</th>
+              <th scope="col" class="num">적용금리</th>
+              <th scope="col" class="num">세전 이자</th>
+              <th scope="col" class="num">세후 이자</th>
+            </tr>
+          </thead>
+          <tbody id="plan-rows"></tbody>
+        </table>
+      </div>
+      <p class="table-note" id="plan-note"></p>
+
+      <div class="bars" id="bars" aria-hidden="true"></div>
+
+      <div class="totals">
+        <div><span>쪼개기 세전</span><b id="tot-gross">-</b></div>
+        <div><span>세금</span><b id="tot-tax">-</b></div>
+        <div><span>실효금리(세후)</span><b id="tot-eff">-</b></div>
+        <div><span>연 환산(세후)</span><b id="tot-year">-</b></div>
+      </div>
+    </section>
+
+    <!-- 4. 한 통장 비교 -->
+    <section class="panel" id="sec-singles">
+      <div class="panel-head">
+        <span class="step">4</span>
+        <h2>한 통장에 전액 넣으면</h2>
+      </div>
+      <p class="panel-sub">같은 금액을 상품 하나에만 넣었을 때입니다. 최고금리가 높아도 한도가 작으면 실효금리가 뚝 떨어집니다.</p>
+      <div class="table-scroll">
+        <table class="single" id="single-table">
+          <thead>
+            <tr>
+              <th scope="col">상품</th>
+              <th scope="col" class="num">최고금리</th>
+              <th scope="col" class="num">세전 이자</th>
+              <th scope="col" class="num">세후 이자</th>
+              <th scope="col" class="num">실효금리</th>
+            </tr>
+          </thead>
+          <tbody id="single-rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 5. 예금·적금 -->
+    <section class="panel" id="sec-deposit">
+      <div class="panel-head">
+        <span class="step">5</span>
+        <h2>정기예금·적금과 비교</h2>
+      </div>
+      <div class="ds-grid">
+        <div class="ds-card">
+          <h3>정기예금</h3>
+          <p class="ds-sub">목돈을 기간 동안 묶어두는 예금 (단리)</p>
+          <label class="field-label" for="dep-rate">연 금리 (%)</label>
+          <input id="dep-rate" type="number" min="0" max="20" step="0.01" value="3.2" inputmode="decimal">
+          <div class="ds-out">
+            <div><span>세전 이자</span><b id="dep-gross">-</b></div>
+            <div><span>세후 이자</span><b id="dep-net">-</b></div>
+            <div><span>실효금리</span><b id="dep-eff">-</b></div>
+          </div>
+        </div>
+        <div class="ds-card">
+          <h3>적금</h3>
+          <p class="ds-sub">매달 같은 금액을 넣는 정액적립식</p>
+          <div class="ds-inputs">
+            <div>
+              <label class="field-label" for="sav-monthly">월 납입 (만원)</label>
+              <input id="sav-monthly" type="text" inputmode="numeric" value="83" autocomplete="off">
+            </div>
+            <div>
+              <label class="field-label" for="sav-rate">연 금리 (%)</label>
+              <input id="sav-rate" type="number" min="0" max="20" step="0.01" value="3.5" inputmode="decimal">
+            </div>
+          </div>
+          <div class="ds-out">
+            <div><span>납입 원금</span><b id="sav-principal">-</b></div>
+            <div><span>세전 이자</span><b id="sav-gross">-</b></div>
+            <div><span>세후 이자</span><b id="sav-net">-</b></div>
+          </div>
+        </div>
+      </div>
+      <p class="hint">적금 단리 이자 = 월납입액 × 연이율 × n(n+1)÷2 ÷ 12. 같은 금리라면 거치식 예금보다 이자가 적습니다.</p>
+    </section>
+
+    <!-- 6. 공유 -->
+    <section class="panel" id="sec-share">
+      <div class="panel-head">
+        <span class="step">6</span>
+        <h2>결과 저장·공유</h2>
+      </div>
+      <div class="share-btns">
+        <button type="button" class="btn primary" id="btn-card">결과 카드 이미지로 저장</button>
+        <button type="button" class="btn" id="btn-copy">요약 복사</button>
+        <button type="button" class="btn" id="btn-link">조건 링크 복사</button>
+        <button type="button" class="btn" id="btn-share" hidden>공유하기</button>
+      </div>
+      <p class="hint" id="share-msg" role="status">이미지는 휴대폰 갤러리·PC 다운로드 폴더에 저장됩니다. 공유 링크에는 금액·기간·세율 같은 숫자만 담기고 이름이나 계좌번호는 담기지 않습니다.</p>
+      <div class="share-preview" id="share-preview">
+        <canvas id="card-canvas" width="1080" height="1350"></canvas>
+      </div>
+    </section>
+
+    <!-- 7. 조건·근거 -->
+    <section class="panel" id="sec-conditions">
+      <div class="panel-head">
+        <span class="step">7</span>
+        <h2>우대조건과 출처</h2>
+      </div>
+      <p class="panel-sub">금리는 2026년 12월 13일 각 금융사 공시·상품안내 기준입니다. 가입 전 앱에서 그날의 조건을 다시 확인하세요.</p>
+      <div class="table-scroll">
+        <table class="pref" id="pref-table">
+          <thead>
+            <tr><th scope="col">상품</th><th scope="col">최고금리·한도</th><th scope="col">우대조건</th><th scope="col">꼭 확인할 점</th></tr>
+          </thead>
+          <tbody id="pref-rows"></tbody>
+        </table>
+      </div>
+      <details class="calc-basis">
+        <summary>계산 방식과 한계</summary>
+        <ul>
+          <li>이자 = 금액 × 연이율 × (개월 ÷ 12) 단리 계산. 실제 은행은 매일의 최종잔액에 일 단위(365일)로 계산하고 이자 지급일이 달라 몇 원~수천 원 차이가 날 수 있습니다.</li>
+          <li>파킹통장은 잔액 구간별 차등금리를 그대로 적용합니다. 우대금리는 구간별 잔액에 %p로 더합니다.</li>
+          <li>광주은행 매일이자Wa파킹통장은 가입 후 3개월 이벤트 금리와 이후 기본금리를 기간별로 나눠 평균했습니다.</li>
+          <li>우대조건 충족 시점(첫 달 미적용, 등록 후 1~2일)과 월별 이자 재예치 효과는 계산에 넣지 않았습니다.</li>
+          <li>세금은 이자 전액에 15.4%(또는 선택한 세율)를 적용했습니다. 비과세종합저축 5,000만원 한도, 금융소득 2,000만원 초과 종합과세는 별도 판단이 필요합니다.</li>
+          <li>1인 1계좌 제약을 반영해 OK저축은행 두 상품은 동시에 배분하지 않습니다.</li>
+        </ul>
+      </details>
+    </section>
+
+    <!-- 8. FAQ -->
+    <section class="panel faq" id="sec-faq">
+      <div class="panel-head">
+        <span class="step">?</span>
+        <h2>자주 묻는 질문</h2>
+      </div>
+
+      <details open>
+        <summary>파킹통장 연 8%면 1,000만원 넣었을 때 이자가 80만원인가요?</summary>
+        <p>아닙니다. KB팡팡mini통장의 연 8.00%는 <b>30만원 이하 금액에만</b> 적용됩니다. 1,000만원을 넣으면 30만원은 8%, 30만~300만원은 2.6%, 300만~3,000만원은 2.3%가 붙어 1년 세전 이자는 <b>255,200원</b>(실효 2.55%)입니다. 세후로는 215,899원입니다.</p>
+      </details>
+      <details>
+        <summary>세후 이자는 어떻게 계산하나요?</summary>
+        <p>이자소득세는 이자의 <b>15.4%</b>(소득세 14% + 지방소득세 1.4%)를 원천징수합니다. 세후 이자 = 세전 이자 − (세전 이자 × 15.4%). 비과세종합저축은 0%, 세금우대종합저축은 9.5%지만 세금우대는 신규 가입이 중단되어 기존 계약만 유지됩니다.</p>
+      </details>
+      <details>
+        <summary>구간별 한도 쪼개기는 실제로 되나요?</summary>
+        <p>됩니다. 다만 파킹통장 대부분이 <b>1인 1계좌</b>라서 같은 상품을 두 개 만들 수는 없습니다. 서로 다른 금융사 상품을 하나씩 만들어 한도까지만 나눠 담는 방식입니다. 1,000만원이면 KB 30만원(8%)·교보SBI 200만원(7.2%)·OK짠테크(50만원은 7%, 나머지는 2.8%)·광주은행 270만원 같은 배분이 나옵니다.</p>
+      </details>
+      <details>
+        <summary>교보SBI 생활파킹통장 7.7%는 누가 받나요?</summary>
+        <p>기본 2.7%에 신규 고객 4.0%p(가입일부터 1년) + 만 39세 이하 0.5%p + 간편결제 계좌 등록 0.5%p를 더한 값입니다. 세 조건을 다 채워야 하고 <b>200만원 이하</b>에만 적용됩니다. 만 40세 이상은 청년 우대가 빠져 최고 7.2%입니다.</p>
+      </details>
+      <details>
+        <summary>광주은행 매일이자Wa 7%는 왜 3개월만인가요?</summary>
+        <p>2026.12.1~2027.1.31 가입분에 <b>가입일부터 3개월</b>만 30만원 이하 7.00%, 초과 3.00%를 주는 이벤트입니다. 3개월 뒤에는 기본금리 2.50%로 돌아갑니다. 이 계산기는 3개월 이벤트와 이후 기간을 나눠 평균 실효금리로 계산합니다.</p>
+      </details>
+      <details>
+        <summary>우대금리는 가입 첫 달부터 적용되나요?</summary>
+        <p>상품마다 다릅니다. KB팡팡mini통장은 전월 말일 기준으로 조건을 판정해 <b>가입 첫 달은 원칙적으로 우대가 빠집니다</b>. OK저축은행은 페이·카드 결제계좌 등록은 등록일 다음날+1일, 마케팅 동의는 개설일+2일부터, 교보SBI는 간편결제 등록일이 속한 달 말일까지 유지해야 다음 달 1일부터 적용됩니다.</p>
+      </details>
+      <details>
+        <summary>파킹통장과 정기예금, 적금 중 뭐가 유리한가요?</summary>
+        <p>1년 이상 묶어둘 수 있는 목돈이면 정기예금 금리와 비교하세요. 파킹통장 고금리는 30만~200만원 소액 한도에 조건이 붙습니다. 반대로 언제든 꺼내 써야 하는 생활비·비상금은 파킹통장이 맞습니다. 위 5번 표에서 같은 금액의 세후 이자를 나란히 볼 수 있습니다.</p>
+      </details>
+      <details>
+        <summary>적금 이자는 어떻게 계산하나요?</summary>
+        <p>정액적립식 단리 이자 = <b>월납입액 × 연이율 × n(n+1)÷2 ÷ 12</b>(n은 개월). 12개월이면 마지막 달에 넣은 돈은 한 달치 이자만 붙어, 같은 금리라면 거치식 예금보다 이자가 적습니다.</p>
+      </details>
+      <details>
+        <summary>예금자보호는 얼마까지 되나요?</summary>
+        <p>2025년 9월 1일부터 금융회사별 1인당 원금과 이자를 합해 <b>1억원까지</b> 보호됩니다. 저축은행도 같습니다. 한 금융사에 1억원을 넘겨 넣으면 초과분은 보호되지 않으니 큰 금액은 금융사를 나누는 편이 안전합니다.</p>
+      </details>
+      <details>
+        <summary>이자소득세 15.4%는 무슨 세금인가요?</summary>
+        <p>이자소득에 붙는 소득세 14%와 그 10%인 지방소득세 1.4%를 합한 세율입니다. 은행이 이자를 줄 때 미리 떼고 줍니다. 이자·배당을 합쳐 연 <b>2,000만원</b>을 넘으면 금융소득 종합과세 대상이 되어 다른 소득과 합산됩니다.</p>
+      </details>
+      <details>
+        <summary>비과세종합저축·세금우대저축은 뭔가요?</summary>
+        <p>비과세종합저축은 1인당 원금 <b>5,000만원</b>까지 이자에 세금을 매기지 않습니다. 2026년 1월 1일 가입분부터 65세 이상이면서 기초연금 수급자여야 하고, 장애인·기초생활수급자·국가유공자 등은 나이와 무관합니다. 세금우대(9.5%)는 신규 가입이 중단되어 기존 계약만 유지됩니다.</p>
+      </details>
+      <details>
+        <summary>금리가 자주 바뀌는데 계산 결과를 믿어도 되나요?</summary>
+        <p>이 계산기는 2026년 12월 13일 공시된 금리를 그대로 넣었습니다. 파킹통장은 변동금리이고 이벤트·우대 조건이 수시로 바뀌므로, 가입 전 해당 금융사 앱에서 그날의 금리를 다시 확인하세요. 계산은 단리·월할 기준이라 실제 일 단위 이자와는 몇 원 차이가 날 수 있습니다.</p>
+      </details>
+      <details>
+        <summary>같은 통장을 두 개 만들 수 없나요?</summary>
+        <p>대부분 <b>1인 1계좌</b>입니다. OK저축은행은 보통예금 자체를 1인 1계좌로 봐서 OK짠테크통장Ⅱ와 OK×다날다모음통장 중 하나만 만들 수 있습니다. 그래서 쪼개기는 서로 다른 금융사 상품을 하나씩 조합합니다.</p>
+      </details>
+    </section>
+
+    <section class="panel privacy" id="sec-privacy">
+      <h2>개인정보</h2>
+      <p>입력한 금액·기간·금리는 <b>브라우저 안에서만</b> 계산에 쓰이고 서버로 전송되지 않습니다. 이름·주민등록번호·계좌번호·카드번호는 받지 않습니다. 공유 링크에는 조건 숫자만 담깁니다. 페이지 방문 수 확인을 위해 Google Analytics(GA4)만 사용합니다.</p>
+    </section>
+  </main>
+
+  <!-- 도구 링크 -->
+  <nav class="tool-links" aria-label="같은 곳에서 만든 도구">
+    <a class="tool-link" href="https://jkjh4214-art.github.io/leaveplan/">
+      <span class="tl-tag">육아휴직</span>
+      <b>리브플랜</b>
+      <small>육아휴직 급여·6+6 계산</small>
+    </a>
+    <a class="tool-link" href="https://jkjh4214-art.github.io/kidsbenefit/">
+      <span class="tl-tag">아이 지원금</span>
+      <b>아이플랜</b>
+      <small>0~8세 지원금 타임라인</small>
+    </a>
+    <a class="tool-link" href="https://jkjh4214-art.github.io/yearend-card/">
+      <span class="tl-tag">연말정산</span>
+      <b>카드플랜</b>
+      <small>25% 문턱·12월 카드 배분</small>
+    </a>
+    <a class="tool-link" href="./" aria-current="page">
+      <span class="tl-tag">금리</span>
+      <b>금리플랜</b>
+      <small>파킹통장·예적금 세후 비교</small>
+    </a>
+    <a class="tool-link" href="https://jkjh4214-art.github.io/privacy-ledger/">
+      <span class="tl-tag">가계 기록</span>
+      <b>내 폰만 가계부</b>
+      <small>휴대폰 안에서만 기록</small>
+    </a>
+  </nav>
+
+  <footer>
+    <p><a href="https://jkjh4214-art.github.io/">도구 모음</a> · <a href="https://jkjh4214-art.github.io/leaveplan/">리브플랜</a> · <a href="https://jkjh4214-art.github.io/kidsbenefit/">아이플랜</a> · <a href="https://jkjh4214-art.github.io/yearend-card/">카드플랜</a> · <a href="https://jkjh4214-art.github.io/privacy-ledger/">내 폰만 가계부</a></p>
+    <p class="fine">금리플랜은 정보 제공용 계산기입니다. 금리·조건은 2026년 12월 13일 공시 기준이며, 가입 권유나 투자 자문이 아닙니다. 실제 가입 전 금융사 공시를 확인하세요. © 2026 RatePlan</p>
+  </footer>
+</div>
+
+<script src="engine.js?v=20261213a"></script>
+<script src="app.js?v=20261213a"></script>
+</body>
+</html>

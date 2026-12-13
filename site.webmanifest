@@ -1,0 +1,14 @@
+{
+  "name": "금리플랜 — 파킹통장·예적금 세후 실수령 비교기",
+  "short_name": "금리플랜",
+  "description": "2026년 12월 금리로 파킹통장 구간별 한도 쪼개기와 세후 이자를 비교합니다.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#faf7f1",
+  "theme_color": "#b45309",
+  "lang": "ko-KR",
+  "icons": [
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
