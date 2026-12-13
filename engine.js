@@ -443,7 +443,7 @@
           return { amount: Math.round(t.amount), rate: t.rate };
         }),
         conditions: p.conditions,
-        note: p.custom ? '직접 입력한 금리' : (p.promo ? p.promoNote : '')
+        note: p.custom ? '직접 입력한 금리' : (p.promo ? '3개월 이벤트 금리 반영' : '')
       };
     });
 

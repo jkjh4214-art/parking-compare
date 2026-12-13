@@ -102,6 +102,12 @@
     }).join('');
   }
 
+  function capWon(n) {
+    if (!isFinite(n)) return '한도 없음';
+    if (n >= 100000000 && n % 100000000 === 0) return E.comma(n / 100000000) + '억원';
+    return E.fmtMan(n);
+  }
+
   function tierText(p) {
     if (p.custom) return '금리를 직접 넣어 비교';
     var out = [];
@@ -109,8 +115,7 @@
     (p.promo ? p.promo.tiers : p.tiers).forEach(function (t) {
       var r = t.base + (t.pref || 0);
       if (!isFinite(t.upTo) && out.length) return;
-      var label = t.upTo === Infinity ? ''
-        : (prev === 0 ? E.fmtMan(t.upTo) + ' 이하' : E.fmtMan(t.upTo) + ' 이하');
+      var label = t.upTo === Infinity ? '그 초과' : capWon(t.upTo) + ' 이하';
       if (t.upTo === Infinity) label = '그 초과';
       out.push(label + ' ' + E.fmtPct(r));
       prev = t.upTo;
@@ -168,10 +173,10 @@
         ? '<a href="' + p.sourceUrl + '" target="_blank" rel="noopener nofollow">' + p.source + '</a>'
         : p.source;
       return '<tr>' +
-        '<td><b>' + p.name + '</b><br><span class="fine">' + p.bank + '</span></td>' +
-        '<td class="num">' + E.fmtPct(p.bestRate) + '<br><span class="fine">' + (p.cap === Infinity ? '한도 없음' : p.capLabel + '까지') + '</span></td>' +
-        '<td>' + items + '</td>' +
-        '<td>' + conds + '<span class="fine">출처: ' + src + '</span></td>' +
+        '<td class="who"><b>' + p.name + '</b><br><span class="fine">' + p.bank + '</span></td>' +
+        '<td class="num" data-label="최고금리">' + E.fmtPct(p.bestRate) + '<br><span class="fine">' + (p.cap === Infinity ? '한도 없음' : p.capLabel + '까지') + '</span></td>' +
+        '<td data-label="우대조건">' + items + '</td>' +
+        '<td data-label="확인할 점">' + conds + '<span class="fine">출처: ' + src + '</span></td>' +
         '</tr>';
     }).join('');
   }
