@@ -110,6 +110,11 @@
 
   function tierText(p) {
     if (p.custom) return '금리를 직접 넣어 비교';
+    if (p.promo) {
+      return p.promo.tiers.map(function (t) {
+        return (t.upTo === Infinity ? '그 초과' : capWon(t.upTo) + ' 이하') + ' ' + E.fmtPct(t.base);
+      }).join(' · ') + ' → 3개월 뒤 ' + E.fmtPct(p.tiers[0].base);
+    }
     var out = [];
     var prev = 0;
     (p.promo ? p.promo.tiers : p.tiers).forEach(function (t) {
@@ -136,7 +141,7 @@
         '  <span class="prod-main">' +
         '    <span class="prod-name">' + p.name + '</span>' +
         '    <span class="prod-bank">' + p.bank + '</span>' +
-        '    <span class="prod-meta">' + tierText(p) + '<br>' + p.kind + ' · 최고금리 ' + capTxt + other + '</span>' +
+        '    <span class="prod-meta">' + tierText(p) + '<br>' + (p.promo ? '가입 후 3개월 이벤트 · ' : '') + p.kind + ' · 최고금리 ' + capTxt + other + '</span>' +
         '    <span class="tierbar">' + tierBars(p) + '</span>' +
         '  </span>' +
         '  <span class="prod-rate"><b>연 ' + E.fmtPct(p.bestRate) + '</b><span>' + capTxt + '</span></span>' +
