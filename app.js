@@ -500,7 +500,7 @@
 
     ctx.fillStyle = '#6b7280';
     ctx.font = '500 24px "Pretendard","Apple SD Gothic Neo",sans-serif';
-    ctx.fillText('2026.12.13 금리 기준 · 단리·월할 계산', 64, H - 100);
+    ctx.fillText(E.fmtAsOf('dot') + ' 금리 기준 · 단리·월할 계산', 64, H - 100);
     ctx.fillStyle = '#8a4b0f';
     ctx.font = '700 24px "Pretendard","Apple SD Gothic Neo",sans-serif';
     ctx.fillText('jkjh4214-art.github.io/parking-compare', 64, H - 62);
@@ -640,6 +640,58 @@
     });
   }
 
+  /* ── 기준일 표시 (rates.json 연동) ──────────────────── */
+  function updateAsOfLabels() {
+    var ko = E.fmtAsOf('ko');
+    document.querySelectorAll('[data-asof]').forEach(function (el) {
+      el.textContent = E.fmtAsOf(el.getAttribute('data-asof') || 'ko');
+    });
+    /* 메타 설명·공유 미리보기에 적힌 날짜도 같은 기준일로 맞춘다 */
+    var meta = document.querySelector('meta[name="description"]');
+    if (meta) {
+      var c = meta.getAttribute('content') || '';
+      meta.setAttribute('content', c.replace(/\d{4}년 \d{1,2}월 \d{1,2}일/g, ko));
+    }
+    var ogDesc = document.querySelector('meta[property="og:description"]');
+    if (ogDesc) {
+      ogDesc.setAttribute('content', (ogDesc.getAttribute('content') || '').replace(/\d{4}년 \d{1,2}월 \d{1,2}일/g, ko));
+    }
+    var badge = document.querySelector('.asof');
+    if (badge && E.RULES.ratesGeneratedAt) {
+      badge.setAttribute('title', '금리 수집기(planlab-rates) 마지막 수집 ' + E.RULES.ratesGeneratedAt);
+    }
+  }
+
+  /* ── rates.json 읽기 ────────────────────────────────
+     수집본이 있으면 내장 프리셋을 그 값으로 바꾸고 다시 그린다.
+     없거나 깨져 있으면 내장 기준값 그대로 동작한다(계산은 멈추지 않음). */
+  function loadRates() {
+    if (typeof fetch !== 'function') return;
+    var url = 'rates.json?ts=' + Date.now();
+    fetch(url, { cache: 'no-store' })
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        syncFromInputs();            /* 지금 화면의 선택을 잃지 않게 먼저 state 로 */
+        var report = E.applyRates(data);
+        if (!report.ok) return;
+        renderProducts();
+        renderPrefTable();
+        syncInputs();               /* state 의 선택을 새 체크박스로 되살린다 */
+        updateAsOfLabels();
+        render();
+        if (window.console && console.info) {
+          console.info('[금리플랜] rates.json 반영 ' + report.asOf + ' · ' + report.applied.length + '종',
+            report.skipped.length ? '건너뜀: ' + report.skipped.join(', ') : '');
+        }
+      })
+      .catch(function (err) {
+        if (window.console && console.info) console.info('[금리플랜] rates.json 을 읽지 못해 내장 기준값으로 계산합니다.', err && err.message);
+      });
+  }
+
   /* ── 시작 ─────────────────────────────────────────────── */
   function update() {
     render();
@@ -660,7 +712,9 @@
     $('tax-custom-wrap').classList.toggle('hidden', state.taxMode !== 'custom');
     if ($('custom-on').checked) { /* noop */ }
     bind();
+    updateAsOfLabels();
     render();
+    loadRates();
   }
 
   if (document.readyState === 'loading') {

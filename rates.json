@@ -1,0 +1,336 @@
+{
+  "schema": "planlab-rates/1",
+  "asOf": "2026-12-15",
+  "basis": "2026-12-15 각 금융사 상품안내(은행·네이버페이 계좌 공시) 확인",
+  "generatedAt": "2026-12-16T00:54:42.054334+09:00",
+  "collector": {
+    "name": "planlab-rates",
+    "version": "1.0.0",
+    "source": "상품별 공식 상품안내 페이지(은행·판매채널) 공시"
+  },
+  "counts": {
+    "total": 5,
+    "ok": 5,
+    "stale": 0,
+    "fail": 0
+  },
+  "products": [
+    {
+      "id": "kb-mini",
+      "name": "KB팡팡mini통장",
+      "bank": "KB저축은행",
+      "kind": "파킹통장",
+      "bestRate": 8.0,
+      "cap": 300000,
+      "capLabel": "30만원",
+      "tiers": [
+        {
+          "upTo": 300000,
+          "base": 6.0,
+          "pref": 2.0
+        },
+        {
+          "upTo": 3000000,
+          "base": 0.6,
+          "pref": 2.0
+        },
+        {
+          "upTo": 30000000,
+          "base": 0.3,
+          "pref": 2.0
+        },
+        {
+          "upTo": null,
+          "base": 1.0,
+          "pref": 0.0
+        }
+      ],
+      "prefTotal": 2.0,
+      "prefItems": [
+        [
+          "kiwi멤버십 또는 마케팅 수신 동의(문자, 앱푸시 모두 동의)",
+          0.5
+        ],
+        [
+          "팡팡KB체크카드 월3회 사용",
+          0.8
+        ],
+        [
+          "간편결제(Pay)등록 또는 자동이체 2건 이상 출금 거래 등록",
+          0.7
+        ]
+      ],
+      "conditions": [
+        "대상: 실명의 개인 신규고객 (1인 1계좌) 신규고객이란 아래 조건을 모두 충족하고 가입 시점에 KB팡팡mini통장 미보유 고객 ① 직전연도 말일 기준으로 여수신 해지 고객 ② 당해연도 여수신 거래이력(취소/철회 제외)이 없는 고객",
+        "금액: 제한없음",
+        "가입: 영업점 방문, 모바일뱅킹(모바일 앱, 모바일 웹)",
+        "우대조건: 조건의 이자지급 기준은 결산기준일의 전월의 말일 기준 ※ 신규가입 첫 달의 경우 무실적으로 우대금리 미적용 (단, 전월 말일 기준 kiwi멤버십 또는 마케팅 수신 기 가입자는 해당 우대금리 적용) ※ 적용한도 : 이자계산기간동안의 매일의 최종예금잔액에 대하여 3천만원 이하 금액까지는 기본이율과 우대이율을 합산하여 적용하며, 3천만원을 초과하는 금액은 기본이율 적용"
+      ],
+      "source": "KB저축은행 상품안내(2026-12-15)",
+      "sourceUrl": "https://pay.naver.com/savings/detail/bc13e8f1ea23bf647cb9781b56b70114",
+      "asOf": "2026-12-15",
+      "verified": "최고금리 8.0% 일치(구간 재구성)",
+      "status": "ok",
+      "lastOkAt": "2026-12-16T00:54:42.054334+09:00",
+      "changedAt": null
+    },
+    {
+      "id": "ok-ppang",
+      "name": "OK짠테크통장Ⅱ",
+      "bank": "OK저축은행",
+      "kind": "파킹통장",
+      "bestRate": 7.0,
+      "cap": 500000,
+      "capLabel": "50만원",
+      "tiers": [
+        {
+          "upTo": 500000,
+          "base": 5.0,
+          "pref": 2.0
+        },
+        {
+          "upTo": 5000000,
+          "base": 0.8,
+          "pref": 2.0
+        },
+        {
+          "upTo": 50000000,
+          "base": 0.1,
+          "pref": 2.0
+        },
+        {
+          "upTo": null,
+          "base": 1.0,
+          "pref": 0.0
+        }
+      ],
+      "prefTotal": 2.0,
+      "prefItems": [
+        [
+          "4대페이 또는 카드 결제계좌 등록 시",
+          1.8
+        ],
+        [
+          "마케팅동의 시",
+          0.2
+        ]
+      ],
+      "conditions": [
+        "대상: 개인(OK저축은행의 보통예금을 보유하지 않은 경우) ※ 1인 1계좌 개설 가능",
+        "금액: 제한없음(단, 금액별 차등금리 적용)",
+        "가입: OK저축은행(앱)",
+        "우대조건: ※ 1번, 2번 우대금리 지급조건은 예치 금액 5천만원 이하 분에 한해 적용"
+      ],
+      "source": "OK저축은행 상품안내(2026-12-15)",
+      "sourceUrl": "https://pay.naver.com/savings/detail/77df12990f1ec2d40992ee8cd6d00cae",
+      "asOf": "2026-12-15",
+      "verified": "최고금리 7.0% 일치(구간 재구성)",
+      "group": "ok",
+      "status": "ok",
+      "lastOkAt": "2026-12-16T00:54:42.054334+09:00",
+      "changedAt": null
+    },
+    {
+      "id": "sbi-life",
+      "name": "생활파킹통장",
+      "bank": "교보SBI저축은행",
+      "kind": "파킹통장",
+      "bestRate": 7.7,
+      "cap": 2000000,
+      "capLabel": "200만원",
+      "tiers": [
+        {
+          "upTo": 2000000,
+          "base": 2.7,
+          "pref": 4.5,
+          "youthPref": 0.5
+        },
+        {
+          "upTo": 100000000,
+          "base": 1.7,
+          "pref": 0.0
+        },
+        {
+          "upTo": null,
+          "base": 0.2,
+          "pref": 0.0
+        }
+      ],
+      "prefTotal": 5.0,
+      "prefItems": [
+        [
+          "청년층 : 17세 ~ 39세인 경우",
+          0.5
+        ],
+        [
+          "페이사 결제계좌 등록 : 아래 페이사 중 1개 이상의 기관에 간편결제 계좌로 등록한 경우",
+          0.5
+        ],
+        [
+          "신규고객",
+          4.0
+        ]
+      ],
+      "conditions": [
+        "대상: 개인(주민등록증 또는 운전면허증을 소지한 17세 이상 내국인) *1인 1계좌",
+        "금액: 제한없음",
+        "가입: 모바일가입",
+        "우대조건: 매일의 최종 잔액 중 200만원 이하 금액까지만 우대금리 적용"
+      ],
+      "source": "교보SBI저축은행 상품안내(2026-12-15)",
+      "sourceUrl": "https://pay.naver.com/savings/detail/92681940efc0919e41abb345d244a7a7",
+      "asOf": "2026-12-15",
+      "verified": "최고금리 7.7% 일치(구간 재구성)",
+      "status": "ok",
+      "lastOkAt": "2026-12-16T00:54:42.054334+09:00",
+      "changedAt": null
+    },
+    {
+      "id": "gj-wa",
+      "name": "매일이자Wa파킹통장",
+      "bank": "광주은행",
+      "kind": "파킹통장",
+      "bestRate": 7.0,
+      "cap": 300000,
+      "capLabel": "30만원",
+      "tiers": [
+        {
+          "upTo": null,
+          "base": 2.5,
+          "pref": 0.0
+        }
+      ],
+      "prefTotal": 0,
+      "prefItems": [],
+      "conditions": [
+        "대상: 실명의 개인으로 아래의 조건 중 하나 이상을 충족하는 고객 (1인 1계좌에 한함) ① 이 예금 가입일 직전(가입일 제외) 1개월 동안 당행 입출금이 자유로운 예금 계좌 보유 이력이 없는 고객 (해지포함, 신규취소 및 거래중지계좌 제외) ② 본 상품 가입일 기준, 본인 명의 당행 입출금계좌의 합산 잔액이 10만원 이하이고, 최근 3개월간 거래이력이 없는 고객 ※ 당행 365파킹통장과 중복가입 불가합니다.",
+        "금액: 제한없음",
+        "가입: 영업점, 스마트뱅킹, 모바일웹뱅킹",
+        "우대조건: 추가 우대금리 이벤트 또는 쿠폰 발급"
+      ],
+      "source": "광주은행 상품안내(2026-12-15)",
+      "sourceUrl": "https://pay.naver.com/savings/detail/cea17645c7bdd908bad8adfaffe213cd",
+      "asOf": "2026-12-15",
+      "verified": "최고금리 7.0% 일치(구간 재구성)",
+      "promo": [
+        {
+          "upTo": 300000,
+          "base": 7.0
+        },
+        {
+          "upTo": null,
+          "base": 3.0
+        }
+      ],
+      "promoNote": "가입일부터 3개월만 7.00% / 30만원 초과 3.00%, 이후 기본 2.50%",
+      "promoMonths": 3,
+      "status": "ok",
+      "lastOkAt": "2026-12-16T00:54:42.054334+09:00",
+      "changedAt": null
+    },
+    {
+      "id": "ok-danal",
+      "name": "OK×다날다모음통장",
+      "bank": "OK저축은행",
+      "kind": "파킹통장",
+      "bestRate": 7.0,
+      "cap": 500000,
+      "capLabel": "50만원",
+      "tiers": [
+        {
+          "upTo": 500000,
+          "base": 5.0,
+          "pref": 2.0
+        },
+        {
+          "upTo": 5000000,
+          "base": 0.8,
+          "pref": 2.0
+        },
+        {
+          "upTo": 50000000,
+          "base": 0.1,
+          "pref": 2.0
+        },
+        {
+          "upTo": null,
+          "base": 1.0,
+          "pref": 0.0
+        }
+      ],
+      "prefTotal": 2.0,
+      "prefItems": [
+        [
+          "다모음캐시 결제계좌 등록 시",
+          1.8
+        ],
+        [
+          "마케팅동의 시",
+          0.2
+        ]
+      ],
+      "conditions": [
+        "대상: 개인(OK저축은행의 보통예금을 보유하지 않은 경우) ※ 1인 1계좌 개설 가능(다날앱內 'OK저축은행 비대면 계좌개설'로 진행한 개인)",
+        "금액: 제한없음(단, 금액별 차등금리 적용)",
+        "가입: OK저축은행(앱)",
+        "우대조건: 1번, 2번 우대금리 지급조건은 예치 금액 5천만원 이하 분에 한해 적용"
+      ],
+      "source": "OK저축은행 상품안내(2026-12-15)",
+      "sourceUrl": "https://pay.naver.com/savings/detail/31016ee470a13e3f1c8a9cdd69c12094",
+      "asOf": "2026-12-15",
+      "verified": "최고금리 7.0% 일치(구간 재구성)",
+      "group": "ok",
+      "groupNote": "OK저축은행 보통예금 1인 1계좌 → 짠테크통장Ⅱ와 동시 보유 불가",
+      "status": "ok",
+      "lastOkAt": "2026-12-16T00:54:42.054334+09:00",
+      "changedAt": null
+    }
+  ],
+  "health": {
+    "kb-mini": {
+      "id": "kb-mini",
+      "status": "ok",
+      "warnings": [],
+      "tried": [
+        "npay:https://pay.naver.com/savings/detail/bc13e8f1ea23bf647cb9781b56b70114"
+      ],
+      "source": "npay"
+    },
+    "ok-ppang": {
+      "id": "ok-ppang",
+      "status": "ok",
+      "warnings": [],
+      "tried": [
+        "npay:https://pay.naver.com/savings/detail/77df12990f1ec2d40992ee8cd6d00cae"
+      ],
+      "source": "npay"
+    },
+    "sbi-life": {
+      "id": "sbi-life",
+      "status": "ok",
+      "warnings": [],
+      "tried": [
+        "npay:https://pay.naver.com/savings/detail/92681940efc0919e41abb345d244a7a7"
+      ],
+      "source": "npay"
+    },
+    "gj-wa": {
+      "id": "gj-wa",
+      "status": "ok",
+      "warnings": [],
+      "tried": [
+        "npay:https://pay.naver.com/savings/detail/cea17645c7bdd908bad8adfaffe213cd"
+      ],
+      "source": "npay"
+    },
+    "ok-danal": {
+      "id": "ok-danal",
+      "status": "ok",
+      "warnings": [],
+      "tried": [
+        "npay:https://pay.naver.com/savings/detail/31016ee470a13e3f1c8a9cdd69c12094"
+      ],
+      "source": "npay"
+    }
+  }
+}

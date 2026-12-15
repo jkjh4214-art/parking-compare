@@ -1,6 +1,6 @@
 /* ==========================================================================
    금리플랜 — 파킹통장·예적금 세후 실수령 비교기 (engine.js)
-   기준일: 2026-12-13 (각 금융사 공시·상품안내 확인분)
+   기준일: 2026-12-15 (각 금융사 상품안내·공시 확인분 — 플랜랩 금리 수집기 rates.json 과 같은 값)
    계산 방식:
      · 파킹통장은 잔액 구간별 차등금리 → 구간별로 나눠 단리 계산
      · 이자 = 금액 × 연이율 × (개월 ÷ 12)   ※ 실제 은행은 일 단위(365일) 계산
@@ -19,9 +19,9 @@
   'use strict';
 
   var RULES = {
-    version: '2026.12.13',
-    asOf: '2026-12-13',
-    basis: '2026-12-13 각 금융사 공시·상품안내 기준',
+    version: '2026.12.15',
+    asOf: '2026-12-15',
+    basis: '2026-12-15 각 금융사 상품안내(은행·네이버페이 계좌 공시) 확인',
     // 원천징수세율(%)
     tax: {
       general: 15.4,     // 소득세 14% + 지방소득세 1.4%
@@ -33,7 +33,7 @@
   };
 
   /* ------------------------------------------------------------------------
-     상품 프리셋 (2026-12-13 확인)
+     상품 프리셋 (2026-12-15 확인)
      tiers: 잔액 구간별 { upTo(원), base(기본 %), pref(우대 %p), youthPref(청년 우대 %p) }
      promo: 가입 후 일정 기간만 적용되는 이벤트 금리 (광주은행)
      ------------------------------------------------------------------------ */
@@ -236,6 +236,155 @@
       if (PRODUCTS[i].id === id) return PRODUCTS[i];
     }
     return null;
+  }
+
+  /* ------------------------------------------------------------------------
+     기준일 표시 — 화면·공유 문구가 모두 RULES.asOf 하나를 본다
+     kind: iso(2026-12-15) · dot(2026.12.15) · compact(20261215) · ko(2026년 12월 15일)
+     ------------------------------------------------------------------------ */
+  function fmtAsOf(kind) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(RULES.asOf || ''));
+    if (!m) return String(RULES.asOf || '');
+    if (kind === 'dot') return m[1] + '.' + m[2] + '.' + m[3];
+    if (kind === 'compact') return m[1] + m[2] + m[3];
+    if (kind === 'ko') return m[1] + '년 ' + Number(m[2]) + '월 ' + Number(m[3]) + '일';
+    return m[1] + '-' + m[2] + '-' + m[3];
+  }
+
+  /* ------------------------------------------------------------------------
+     rates.json 연동 (오라클 ~/planlab-rates 수집기 산출물)
+     - 화면에 보이는 금리·구간표·기준일을 수집본으로 바꾼다(내장 프리셋은 안전판).
+     - 형식이 틀리거나 값이 이상하면 그 상품만 건너뛰고 내장값을 그대로 쓴다.
+     - 채택 전에 최고금리를 구간표로 다시 계산해 맞는지 본다(수집기 무결성 규칙과 같은 기준).
+     ------------------------------------------------------------------------ */
+  var RATES_SCHEMA = 'planlab-rates/1';
+
+  function toTiers(list) {
+    if (!list || !list.length) return null;
+    var out = [];
+    var prev = 0;
+    for (var i = 0; i < list.length; i++) {
+      var t = list[i] || {};
+      var upTo = (t.upTo === null || t.upTo === undefined) ? Infinity : Number(t.upTo);
+      if (upTo !== Infinity && !isFinite(upTo)) return null;
+      var base = Number(t.base);
+      var pref = t.pref === undefined || t.pref === null ? 0 : Number(t.pref);
+      if (!isFinite(base) || base < 0 || base > 20) return null;
+      if (!isFinite(pref) || pref < 0 || pref > 20) return null;
+      if (upTo !== Infinity && upTo <= prev) return null;
+      var tier = { upTo: upTo, base: base, pref: pref };
+      if (t.youthPref !== undefined && t.youthPref !== null) {
+        var youth = Number(t.youthPref);
+        if (!isFinite(youth) || youth < 0 || youth > 20) return null;
+        tier.youthPref = youth;
+      }
+      out.push(tier);
+      if (upTo !== Infinity) prev = upTo;
+    }
+    return out;
+  }
+
+  function maxTierRate(tiers, withYouth) {
+    var max = -1;
+    for (var i = 0; i < tiers.length; i++) {
+      var t = tiers[i];
+      var v = t.base + (t.pref || 0) + (withYouth ? (t.youthPref || 0) : 0);
+      if (v > max) max = v;
+    }
+    return max;
+  }
+
+  function capLabelOf(cap) {
+    if (cap === Infinity) return '한도 없음';
+    if (cap >= 100000000 && cap % 100000000 === 0) return comma(cap / 100000000) + '억원';
+    return fmtMan(cap);
+  }
+
+  function applyRates(data) {
+    var report = { ok: false, reason: '', asOf: RULES.asOf, generatedAt: '', applied: [], skipped: [], ignored: [] };
+    if (!data || typeof data !== 'object') { report.reason = 'rates 형식이 아님'; return report; }
+    if (data.schema !== RATES_SCHEMA) { report.reason = 'schema 불일치(' + data.schema + ')'; return report; }
+    var asOf = String(data.asOf || '');
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(asOf)) { report.reason = 'asOf 형식 오류(' + asOf + ')'; return report; }
+    if (!data.products || !data.products.length) { report.reason = 'products 없음'; return report; }
+
+    var pending = [];
+    for (var i = 0; i < data.products.length; i++) {
+      var r = data.products[i] || {};
+      var p = productById(r.id);
+      if (!p || p.custom) { report.ignored.push(String(r.id)); continue; }
+      if (r.status && r.status !== 'ok' && r.status !== 'ok_warn') {
+        report.skipped.push(p.id + '(상태 ' + r.status + ')');
+        continue;
+      }
+      var tiers = toTiers(r.tiers);
+      var best = Number(r.bestRate);
+      if (!tiers || !isFinite(best) || best <= 0 || best > 20) {
+        report.skipped.push(p.id + '(구간·최고금리 값 오류)');
+        continue;
+      }
+      var promo = null;
+      if (r.promo) {
+        var ptiers = toTiers(r.promo);
+        var pmonths = Number(r.promoMonths);
+        if (!ptiers || !isFinite(pmonths) || pmonths <= 0) {
+          report.skipped.push(p.id + '(이벤트 기간·구간 오류)');
+          continue;
+        }
+        promo = { months: pmonths, tiers: ptiers };
+      }
+      var shown = promo ? promo.tiers : tiers;
+      var maxWithYouth = maxTierRate(shown, true);
+      var maxNoYouth = maxTierRate(shown, false);
+      if (Math.abs(maxWithYouth - best) > 0.001 && Math.abs(maxNoYouth - best) > 0.001) {
+        report.skipped.push(p.id + '(최고금리 불일치 ' + best + '% vs ' + maxNoYouth + '%/' + maxWithYouth + '%)');
+        continue;
+      }
+      var cap = r.cap === undefined || r.cap === null ? p.cap : Number(r.cap);
+      if (cap !== Infinity && (!isFinite(cap) || cap <= 0)) {
+        report.skipped.push(p.id + '(한도 값 오류)');
+        continue;
+      }
+      pending.push({ p: p, r: r, tiers: tiers, promo: promo, best: best, cap: cap });
+    }
+
+    if (!pending.length) { report.reason = '채택할 상품 없음'; return report; }
+
+    pending.forEach(function (x) {
+      var p = x.p, r = x.r;
+      p.tiers = x.tiers;
+      if (x.promo) p.promo = x.promo; else delete p.promo;
+      p.bestRate = x.best;
+      p.cap = x.cap;
+      p.capLabel = r.capLabel ? String(r.capLabel) : capLabelOf(x.cap);
+      if (r.prefTotal !== undefined) p.prefTotal = Number(r.prefTotal) || 0;
+      if (r.name) p.name = String(r.name);
+      if (r.bank) p.bank = String(r.bank);
+      if (r.source) p.source = String(r.source);
+      if (r.sourceUrl) p.sourceUrl = String(r.sourceUrl);
+      if (x.promo) {
+        var top = x.promo.tiers[0];
+        p.promoNote = '가입일부터 ' + x.promo.months + '개월만 ' + fmtPct(top.base + (top.pref || 0)) +
+          ' / ' + capLabelOf(x.cap) + ' 초과 ' + fmtPct(x.promo.tiers[x.promo.tiers.length - 1].base) +
+          ', ' + x.promo.months + '개월 뒤에는 ' + fmtPct(x.tiers[0].base);
+      }
+      p.ratesAsOf = String(r.asOf || asOf);
+      p.ratesStatus = r.status || 'ok';
+      if (r.verified) p.ratesVerified = String(r.verified);
+      report.applied.push(p.id);
+    });
+
+    RULES.asOf = asOf;
+    RULES.version = fmtAsOf('dot');
+    RULES.basis = String(data.basis || (asOf + ' 각 금융사 상품안내 확인'));
+    RULES.ratesSchema = data.schema;
+    RULES.ratesGeneratedAt = String(data.generatedAt || '');
+    RULES.ratesCounts = data.counts || null;
+
+    report.ok = true;
+    report.asOf = RULES.asOf;
+    report.generatedAt = RULES.ratesGeneratedAt;
+    return report;
   }
 
   /* ------------------------------------------------------------------------
@@ -577,7 +726,7 @@
       ' / 적금 월 ' + fmtMan(res.saving.monthly) + ' @ ' + fmtPct(res.saving.rate) +
       ' → 세후 ' + fmtWon(res.saving.net));
     L.push('');
-    L.push('※ 2026-12-13 금리 기준, 단리·월할 계산. 실제 이자는 일 단위(365일)와 우대 적용 시점에 따라 다를 수 있습니다.');
+    L.push('※ ' + fmtAsOf('iso') + ' 금리 기준, 단리·월할 계산. 실제 이자는 일 단위(365일)와 우대 적용 시점에 따라 다를 수 있습니다.');
     return L.join('\n');
   }
 
@@ -637,6 +786,9 @@
     RULES: RULES,
     PRODUCTS: PRODUCTS,
     productById: productById,
+    applyRates: applyRates,
+    fmtAsOf: fmtAsOf,
+    capLabelOf: capLabelOf,
     taxRateOf: taxRateOf,
     taxOf: taxOf,
     grossInterest: grossInterest,
