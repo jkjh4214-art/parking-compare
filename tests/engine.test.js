@@ -8,7 +8,9 @@
    기준값의 근거
      · 1,000만원·12개월 KB 단독: 세전 255,200원 · 세후 215,899원 · 실효 2.55%
        — 화면 FAQ·메타 설명에 적어 둔 값과 같은 수 (계산이 바뀌면 문구도 같이 고쳐야 한다)
-     · 나머지 숫자는 2026-12-15 프리셋 구간표로 다시 계산한 값
+     · 나머지 숫자는 수집 프리셋 구간표로 다시 계산한 값 (구간표가 바뀌면 이 값도 같이 고쳐야 한다)
+     · 기준일(asOf) 검사는 날짜를 박지 않고 rates.json 의 asOf 와 대조한다 — 수집기가 날마다
+       asOf 를 올려도 회귀 검사가 깨지지 않고, engine.js 의 기준일이 수집본과 같은지를 본다
    ========================================================================== */
 (function () {
   'use strict';
@@ -45,9 +47,12 @@
   var KB_ONLY = ['ok-ppang', 'sbi-life', 'gj-wa', 'ok-danal'];
 
   /* ---------- 1. 내장 프리셋 기준값 ---------- */
-  eq('기준일(RULES.asOf)', E.RULES.asOf, '2026-12-15');
+  var AS_OF = (RATES && RATES.asOf) ? RATES.asOf : E.RULES.asOf;
+  var AS = AS_OF.split('-');
+  eq('기준일(RULES.asOf) = rates.json asOf', E.RULES.asOf, AS_OF);
   eq('기준일 표기 4형', [E.fmtAsOf('ko'), E.fmtAsOf('dot'), E.fmtAsOf('iso'), E.fmtAsOf('compact')],
-    ['2026년 12월 15일', '2026.12.15', '2026-12-15', '20261215']);
+    [AS[0] + '년 ' + parseInt(AS[1], 10) + '월 ' + parseInt(AS[2], 10) + '일',
+      AS[0] + '.' + AS[1] + '.' + AS[2], AS_OF, AS[0] + AS[1] + AS[2]]);
 
   var kb = calc({ excluded: KB_ONLY });
   eq('KB 단독 상품', kb.singles[0].id, 'kb-mini');
@@ -73,7 +78,7 @@
   eq('적금 월 83.3만원 3.5% 세전·세후', [misc.saving.gross, misc.saving.net], [189583, 160387]);
 
   var sum = E.summaryText(all);
-  ok('요약 문구에 기준일(ISO)', sum.indexOf('2026-12-15') >= 0, sum.slice(-90));
+  ok('요약 문구에 기준일(ISO)', sum.indexOf(AS_OF) >= 0, sum.slice(-90));
 
   /* ---------- 2. rates.json 채택 ---------- */
   ok('rates.json 있음', !!RATES, typeof RATES);
@@ -108,7 +113,7 @@
     /* ---------- 3. 이상한 수집본은 거부·건너뛰기 ---------- */
     var r1 = E.applyRates({ schema: 'other/9', asOf: '2026-12-20', products: RATES.products });
     eq('schema 불일치 거부', [r1.ok, /schema/.test(r1.reason)], [false, true]);
-    eq('거부 시 기준일 유지', E.RULES.asOf, '2026-12-15');
+    eq('거부 시 기준일 유지', E.RULES.asOf, AS_OF);
 
     var r2 = E.applyRates({ schema: 'planlab-rates/1', asOf: '2026/12/20', products: RATES.products });
     eq('asOf 형식 오류 거부', [r2.ok, /asOf/.test(r2.reason)], [false, true]);
@@ -142,7 +147,7 @@
     };
     var r7 = E.applyRates(staleOnly);
     eq('stale 만 있으면 채택 안 함', [r7.ok, r7.skipped.length], [false, 1]);
-    eq('채택이 없으면 기준일도 그대로', E.RULES.asOf, '2026-12-15');
+    eq('채택이 없으면 기준일도 그대로', E.RULES.asOf, AS_OF);
 
     var r8 = E.applyRates({ schema: 'planlab-rates/1', asOf: '2026-12-20',
       products: [{ id: 'no-such-product', bestRate: 5, tiers: [{ upTo: null, base: 5, pref: 0 }] }] });
